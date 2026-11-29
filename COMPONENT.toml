@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-prometheus"
+kind = "cli_tool"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-prometheus"
+license = "GPL-3.0-or-later"
+description = "Prometheus monitoring service manager."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["prometheus_service"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; --help verified"
+next_milestone = "desktop integration"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]

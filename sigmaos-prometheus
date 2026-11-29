@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# sigmaos-prometheus — SigmaOS Prometheus monitoring service manager.
+#
+# Manages the Prometheus monitoring service via systemd when available, with direct
+# process/port checks as fallback.
+#
+# Usage:
+#   sigmaos-prometheus status      Service + port status
+#   sigmaos-prometheus start|stop|restart   systemctl control
+#   sigmaos-prometheus logs [-n N] Follow service logs
+#   sigmaos-prometheus enable|disable       Boot integration
+#
+# Unit: prometheus.service  Port: 9090  Config: /etc/prometheus/prometheus.yml
+set -euo pipefail
+
+UNIT="prometheus.service"
+PORT="9090"
+
+usage() { sed -n '2,16p' "$0"; }
+
+cmd="${1:-status}"
+case "$cmd" in -h|--help|help) usage; exit 0 ;; esac
+
+port_open() { (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null && { exec 3>&- 3<&-; return 0; } || return 1; }
+
+svc_status() {
+    echo "[sigmaos-prometheus] Prometheus monitoring"
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl --no-pager status "$UNIT" 2>/dev/null | head -5 || echo "  unit: not found"
+    fi
+    if command -v "prometheus" >/dev/null 2>&1 || pgrep -f "prometheus" >/dev/null 2>&1; then
+        echo "  binary/process: present"
+    else
+        echo "  binary/process: not found"
+    fi
+    if port_open; then echo "  port $PORT: OPEN"; else echo "  port $PORT: closed"; fi
+    [[ -f "/etc/prometheus/prometheus.yml" ]] && echo "  config: /etc/prometheus/prometheus.yml" || echo "  config: /etc/prometheus/prometheus.yml (missing)"
+}
+
+case "$cmd" in
+    status) svc_status ;;
+    start|stop|restart|reload)
+        command -v systemctl >/dev/null 2>&1 || { echo "[sigmaos-prometheus] systemctl required" >&2; exit 1; }
+        exec systemctl "$cmd" "$UNIT"
+        ;;
+    enable|disable)
+        command -v systemctl >/dev/null 2>&1 || { echo "[sigmaos-prometheus] systemctl required" >&2; exit 1; }
+        exec systemctl "$cmd" "$UNIT"
+        ;;
+    logs)
+        n="10"; [[ "${2:-}" == "-n" && -n "${3:-}" ]] && n="$3"
+        command -v journalctl >/dev/null 2>&1 || { echo "[sigmaos-prometheus] journalctl required" >&2; exit 1; }
+        exec journalctl -u "$UNIT" -n "$n" --no-pager
+        ;;
+    *) echo "[sigmaos-prometheus] unknown command: $cmd" >&2; usage >&2; exit 2 ;;
+esac
