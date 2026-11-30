@@ -1,19 +1,13 @@
 # SigmaOS-prometheus
 
-Prometheus monitoring service manager.
+SigmaOS component: **prometheus**.
 
-- **Category:** Services
-- **Language:** Bash
+## Overview
+Prometheus metrics manager for SigmaOS.
 
-## Build & Test
+## Commands
 
-```sh
-bash -n sigmaos-prometheus
-./sigmaos-prometheus --help
-```
+`sigmaos-prometheus` — Metrics manager.
 
-Part of the SigmaOS multi-repository component ecosystem.
-
-## See Also
-
-- [[SigmaOS-ISO]] - The shipping Arch-based distribution image
+- add/list/remove/path
+- State persists under `$XDG_STATE_HOME/sigmaos/`.

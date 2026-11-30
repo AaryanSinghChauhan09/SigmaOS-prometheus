@@ -1,20 +1,14 @@
 # AGENTS.md — SigmaOS-prometheus
 
-Machine-readable rules for AI agents working in this repository.
-
 ## Build & Test
 
 ```sh
-bash -n SigmaOS-prometheus/sigmaos-prometheus
-./SigmaOS-prometheus/sigmaos-prometheus --help
+cargo build
+cargo test
 ```
 
 ## Rules
 
-- Single `main` branch; feature branches only for work needing tests,
-  merged after tests pass.
-- No hardcoded secrets — env vars or secret manager only.
-- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
-- Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
-- Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
-- Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- No unsafe code.
+- No hardcoded secrets.
+- GPL-3.0-or-later.
