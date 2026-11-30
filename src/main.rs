@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::env; use std::fs; use std::path::PathBuf;
 fn state_path() -> PathBuf { dirs::state_dir().map(|p| p.join("sigmaos/prometheus.json")).unwrap_or_else(|| PathBuf::from("/var/lib/sigmaos/prometheus.json")) }
 fn load() -> sigmaos_prometheus::PrometheusConfig {
