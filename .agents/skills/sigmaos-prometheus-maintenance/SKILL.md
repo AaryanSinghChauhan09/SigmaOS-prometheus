@@ -1,6 +1,6 @@
 ---
 name: sigmaos-prometheus-maintenance
-description: Maintain SigmaOS-prometheus (sigmaos): Prometheus monitoring service manager.
+description: "Maintain SigmaOS-prometheus (sigmaos): Prometheus monitoring service manager."
 ---
 
 # SigmaOS-prometheus Maintenance & Parity Skill
