@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-prometheus
 - **Description:** Prometheus monitoring service manager.
-- **Implementation:** Rust crate — 2 source file(s), ~142 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~142 LOC + shell tool(s): `sigmaos-prometheus`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
