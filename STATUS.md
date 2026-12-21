@@ -29,3 +29,16 @@
 
 See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe, AAA tests,
 GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Next milestone:** desktop integration
+- **Test evidence:** bash -n clean; --help verified
+- Declared next milestone: desktop integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
