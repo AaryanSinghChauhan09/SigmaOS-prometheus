@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  prometheus_service
+- Provides:  `prometheus_service`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
