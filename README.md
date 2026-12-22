@@ -1,19 +1,36 @@
 # SigmaOS-prometheus
 
-SigmaOS component: **prometheus**.
+> Prometheus monitoring service manager
 
-## Overview
-Prometheus metrics manager for SigmaOS.
+Manages the Prometheus monitoring service for SigmaOS — install, configure,
+and supervise `prometheus` + exporters as a system service.
 
-## Commands
+## Details
 
-`sigmaos-prometheus` — Metrics manager.
+- **Kind:** shell script (`sigmaos_prometheus`)
+- **Language:** POSIX sh (bash-compatible)
+- **Maturity:** Stable — `bash -n` clean; `--help` verified
+- **License:** GPL-3.0-or-later
 
-- add/list/remove/path
-- State persists under `$XDG_STATE_HOME/sigmaos/`.
+## Build & Test
+
+```sh
+bash -n sigmaos-prometheus
+./sigmaos-prometheus --help
+```
+
+## Usage
+
+```sh
+./sigmaos-prometheus <add|list|remove> [name] [path]
+./sigmaos-prometheus --help
+```
+
+## What's next
+
+Desktop integration — see `COMPONENT.toml`.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
-- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
-- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+- [SigmaOS-metrics](https://github.com/AaryanSinghChauhan09/SigmaOS-metrics)
+- [SigmaOS-grafana](https://github.com/AaryanSinghChauhan09/SigmaOS-grafana)
