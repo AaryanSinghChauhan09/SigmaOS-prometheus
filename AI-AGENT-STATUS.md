@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 2 source file(s), ~142 LOC + 1 shell script(s), ~76 LOC + shell tool(s): `sigmaos-prometheus`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: expand README with usage, maturity, and agent guidance (2026-12-22)
+- **Last commit:** docs: fix See Also links to real fleet repositories (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
