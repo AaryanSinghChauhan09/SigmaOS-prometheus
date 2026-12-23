@@ -32,5 +32,5 @@ Desktop integration — see `COMPONENT.toml`.
 
 ## See Also
 
-- [SigmaOS-metrics](https://github.com/AaryanSinghChauhan09/SigmaOS-metrics)
+- [SigmaOS-metrics-collection](https://github.com/AaryanSinghChauhan09/SigmaOS-metrics-collection)
 - [SigmaOS-grafana](https://github.com/AaryanSinghChauhan09/SigmaOS-grafana)
